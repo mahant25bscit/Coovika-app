@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
-import 'package:coovika/app.dart';
 import 'package:coovika/shared/widgets/app_shell.dart';
+import 'package:coovika/theme/app_theme.dart';
 
 Finder _navLabel(String label) =>
     find.descendant(of: find.byType(NavigationBar), matching: find.text(label));
@@ -27,11 +27,24 @@ double _tabOpacity(WidgetTester tester, String anchorText) {
   return tester.widget<FadeTransition>(fade).opacity.value;
 }
 
+Future<void> _pumpShell(
+  WidgetTester tester, {
+  AppTab initialTab = AppTab.home,
+}) async {
+  await tester.pumpWidget(
+    MaterialApp(
+      theme: AppTheme.light(),
+      darkTheme: AppTheme.dark(),
+      home: AppShell(initialTab: initialTab),
+    ),
+  );
+}
+
 void main() {
   testWidgets('app shell shows home tab, all destinations and selected state', (
     WidgetTester tester,
   ) async {
-    await tester.pumpWidget(const CoovikaApp());
+    await _pumpShell(tester);
 
     expect(find.byType(NavigationBar), findsOneWidget);
     expect(_selectedIndex(tester), 0);
@@ -57,7 +70,7 @@ void main() {
   testWidgets('bottom navigation switches tabs and updates selected states', (
     WidgetTester tester,
   ) async {
-    await tester.pumpWidget(const CoovikaApp());
+    await _pumpShell(tester);
 
     await tester.tap(_navLabel('Explore'));
     await tester.pumpAndSettle();
@@ -87,7 +100,7 @@ void main() {
   testWidgets('tab transitions animate before settling', (
     WidgetTester tester,
   ) async {
-    await tester.pumpWidget(const CoovikaApp());
+    await _pumpShell(tester);
 
     final Iterable<AnimatedSlide> slides = tester.widgetList<AnimatedSlide>(
       find.byType(AnimatedSlide),
@@ -114,7 +127,7 @@ void main() {
   testWidgets('system back returns to Home from another tab', (
     WidgetTester tester,
   ) async {
-    await tester.pumpWidget(const CoovikaApp());
+    await _pumpShell(tester);
 
     await tester.tap(_navLabel('Saved'));
     await tester.pumpAndSettle();
@@ -133,9 +146,7 @@ void main() {
   });
 
   testWidgets('shell can start on a specific tab', (WidgetTester tester) async {
-    await tester.pumpWidget(
-      MaterialApp(home: AppShell(initialTab: AppTab.profile)),
-    );
+    await _pumpShell(tester, initialTab: AppTab.profile);
 
     expect(_selectedIndex(tester), 3);
     expect(_tabOpacity(tester, 'Your kitchen profile'), 1);
