@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [73207da] - 2026-12-29 16:00:05 IST
+
+- **Progression**: `b9bac4a` --> `9ef7e21` --> `73207da`
+- **Old Commit Hash**: `b9bac4a` (changelog commit: `9ef7e21`)
+- **New Commit Hash**: `73207da`
+- **Timestamp (IST)**: `2026-12-29 16:00:05 IST`
+- **Commit Message**: `feat(onboarding): add animated splash screen and first-launch heritage onboarding with local persistence`
+
+### Progression Summary
+Added a polished SplashScreen with heritage gradient, animated logo, brand tagline and determinate progress bar, which checks onboarding state and routes to onboarding or the shell.
+Added a three-page heritage onboarding with emoji illustration cards, animated page dots, Next/Get started button and a Skip option on every page.
+Added shared_preferences, the OnboardingStore abstraction with SharedPreferencesOnboardingStore and InMemoryOnboardingStore, ServiceLocator wiring, and AppRoutes fade-through transitions.
+Added onboarding flow tests and updated shell tests to mount AppShell directly (49 tests pass, analyze 0 issues).
+
+### Keylogger Report
+Latest log setup/keylogger/Windows/logs/2026-12-29__15-35-23.log grew from 5.6 KB to 6.1 KB during this session.
+It holds the earlier prompt 5 splash and onboarding notes plus typed drafts for prompt 6 home screen and prompt 7 recipe models.
+No source edits appear in the log; splash, onboarding and store files were written directly by the agent.
+
+---
+
 ## [b9bac4a] - 2026-12-29 15:56:46 IST
 
 - **Progression**: `6ee01e9` --> `6a0a5d9` --> `b9bac4a`
