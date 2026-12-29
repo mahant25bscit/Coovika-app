@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [d58266c] - 2026-12-29 15:50:12 IST
+
+- **Progression**: `6285e90` --> `0bef1ed` --> `d58266c`
+- **Old Commit Hash**: `6285e90` (changelog commit: `0bef1ed`)
+- **New Commit Hash**: `d58266c`
+- **Timestamp (IST)**: `2026-12-29 15:50:12 IST`
+- **Commit Message**: `feat(theme): implement Coovika heritage-inspired Material 3 design system`
+
+### Progression Summary
+Added the Coovika design system under lib/theme/: heritage colour tokens (terracotta, marigold, peacock, parchment, ink) mapped to full light and dark Material 3 ColorSchemes.
+Added AppTypography scale, AppSpacing 4pt spacing scale and AppRadii corner scale, plus AppDecorations helpers (card, panel, hero gradient, badge, pill).
+Rebuilt AppTheme with Material 3 themes for app bar, navigation bar, cards, chips, buttons, inputs, list tiles, dialogs, bottom sheets, snack bars and tooltips.
+Applied the tokens to the home screen, empty state and section header, and added theme unit tests; flutter analyze found 0 issues and all 19 tests passed.
+
+### Keylogger Report
+Latest log setup/keylogger/Windows/logs/2026-12-29__15-35-23.log grew from 3.8 KB to 4.7 KB during this session.
+It records typed drafts for prompt 3 reusable UI components and the start of prompt 4 main navigation.
+The prompt 2 theme request itself does not appear in the log; the theme files were written directly by the agent.
+
+---
+
 ## [6285e90] - 2026-12-29 15:47:07 IST
 
 - **Progression**: `e50b4fb` --> `475685d` --> `6285e90`
