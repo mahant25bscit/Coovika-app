@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [b9bac4a] - 2026-12-29 15:56:46 IST
+
+- **Progression**: `6ee01e9` --> `6a0a5d9` --> `b9bac4a`
+- **Old Commit Hash**: `6ee01e9` (changelog commit: `6a0a5d9`)
+- **New Commit Hash**: `b9bac4a`
+- **Timestamp (IST)**: `2026-12-29 15:56:46 IST`
+- **Commit Message**: `feat(nav): implement main app shell with Home, Explore, Saved and Profile tabs`
+
+### Progression Summary
+Reworked the main app shell into four tabs: Home, Explore, Saved and Profile, with matching ExploreScreen and SavedScreen features replacing the old Recipes and Favorites screens.
+Added selected/unselected destination icons driven by NavigationBar, an AppTab enum and an initialTab option for starting on any tab.
+Added smooth fade and directional slide transitions between tabs while keeping every tab alive, and disabled motion automatically when the system asks to reduce animations.
+Added PopScope back navigation that returns to Home from any other tab, plus widget tests covering selected states, transitions and back handling (44 tests pass, analyze 0 issues).
+
+### Keylogger Report
+Latest log setup/keylogger/Windows/logs/2026-12-29__15-35-23.log grew from 5.2 KB to 5.6 KB during this session.
+It holds the typed prompt 4 notes for main navigation (home, explore, saved, profile) along with prompt 5 splash/onboarding and prompt 6 home screen plans.
+No source edits appear in the log; the shell and tab files were written directly by the agent.
+
+---
+
 ## [6ee01e9] - 2026-12-29 15:53:27 IST
 
 - **Progression**: `d58266c` --> `830a32a` --> `6ee01e9`
