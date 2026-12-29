@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../core/constants/app_constants.dart';
 import '../../../models/category.dart';
 import '../../../services/service_locator.dart';
+import '../../../shared/widgets/category_chip.dart';
 import '../../../shared/widgets/section_header.dart';
 import '../../../theme/app_decorations.dart';
 import '../../../theme/app_spacing.dart';
@@ -58,7 +59,7 @@ class HomeScreen extends StatelessWidget {
             runSpacing: AppSpacing.sm,
             children: <Widget>[
               for (final FoodCategory category in categories)
-                Chip(avatar: Text(category.emoji), label: Text(category.name)),
+                CategoryChip(category: category),
             ],
           ),
           const SizedBox(height: AppSpacing.xxl),

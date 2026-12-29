@@ -35,6 +35,10 @@ abstract final class AppColors {
   static const Color errorLight = Color(0xFFB3261E);
   static const Color errorDark = Color(0xFFFFB4AB);
 
+  // Dietary markers (Indian vegetarian / non-vegetarian convention).
+  static const Color vegGreen = Color(0xFF2E7D32);
+  static const Color nonVegRed = Color(0xFFB3261E);
+
   /// Material 3 colour scheme for daytime (parchment + terracotta).
   static ColorScheme get lightScheme => ColorScheme.fromSeed(
     seedColor: terracotta,

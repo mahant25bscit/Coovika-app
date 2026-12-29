@@ -2,19 +2,26 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../theme/app_decorations.dart';
 import '../../theme/app_spacing.dart';
+import 'app_button.dart';
 
-/// Friendly placeholder used when a screen has nothing to show yet.
+/// Friendly placeholder used when a screen or list has nothing to show yet.
 class AppEmptyState extends StatelessWidget {
   const AppEmptyState({
     super.key,
     required this.icon,
     required this.title,
     required this.message,
+    this.actionLabel,
+    this.onAction,
+    this.actionIcon,
   });
 
   final IconData icon;
   final String title;
   final String message;
+  final String? actionLabel;
+  final VoidCallback? onAction;
+  final IconData? actionIcon;
 
   @override
   Widget build(BuildContext context) {
@@ -49,6 +56,15 @@ class AppEmptyState extends StatelessWidget {
                 color: colors.onSurfaceVariant,
               ),
             ),
+            if (actionLabel != null && onAction != null) ...<Widget>[
+              const SizedBox(height: AppSpacing.xl),
+              AppButton(
+                label: actionLabel!,
+                onPressed: onAction,
+                icon: actionIcon,
+                variant: AppButtonVariant.tonal,
+              ),
+            ],
           ],
         ),
       ),
