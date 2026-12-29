@@ -1,5 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../theme/app_decorations.dart';
+import '../../theme/app_spacing.dart';
+
 /// Friendly placeholder used when a screen has nothing to show yet.
 class AppEmptyState extends StatelessWidget {
   const AppEmptyState({
@@ -20,28 +23,25 @@ class AppEmptyState extends StatelessWidget {
 
     return Center(
       child: Padding(
-        padding: const EdgeInsets.all(32),
+        padding: const EdgeInsets.all(AppSpacing.xxxl),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
             Container(
-              width: 88,
-              height: 88,
-              decoration: BoxDecoration(
+              width: 96,
+              height: 96,
+              decoration: AppDecorations.iconBadge(
                 color: colors.secondaryContainer,
-                shape: BoxShape.circle,
               ),
-              child: Icon(icon, size: 40, color: colors.onSecondaryContainer),
+              child: Icon(icon, size: 44, color: colors.onSecondaryContainer),
             ),
-            const SizedBox(height: 20),
+            const SizedBox(height: AppSpacing.xl),
             Text(
               title,
               textAlign: TextAlign.center,
-              style: theme.textTheme.titleLarge?.copyWith(
-                fontWeight: FontWeight.w600,
-              ),
+              style: theme.textTheme.titleLarge,
             ),
-            const SizedBox(height: 8),
+            const SizedBox(height: AppSpacing.sm),
             Text(
               message,
               textAlign: TextAlign.center,

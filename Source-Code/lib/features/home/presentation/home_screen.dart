@@ -4,6 +4,8 @@ import '../../../core/constants/app_constants.dart';
 import '../../../models/category.dart';
 import '../../../services/service_locator.dart';
 import '../../../shared/widgets/section_header.dart';
+import '../../../theme/app_decorations.dart';
+import '../../../theme/app_spacing.dart';
 
 /// First tab of the application shell: a warm welcome and category shortcuts.
 class HomeScreen extends StatelessWidget {
@@ -21,36 +23,50 @@ class HomeScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(title: const Text(AppConstants.appName)),
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
+        padding: AppSpacing.screen,
         children: <Widget>[
-          Text(
-            AppConstants.tagline,
-            style: theme.textTheme.titleMedium?.copyWith(
-              color: colors.onSurfaceVariant,
+          DecoratedBox(
+            decoration: AppDecorations.heroGradient(colors: colors),
+            child: Padding(
+              padding: AppSpacing.panel,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: <Widget>[
+                  Text(
+                    'Heritage kitchen',
+                    style: theme.textTheme.labelMedium?.copyWith(
+                      color: AppDecorations.onHero(colors)
+                          .withValues(alpha: 0.85),
+                    ),
+                  ),
+                  const SizedBox(height: AppSpacing.sm),
+                  Text(
+                    AppConstants.tagline,
+                    style: theme.textTheme.headlineSmall?.copyWith(
+                      color: AppDecorations.onHero(colors),
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
-          const SizedBox(height: 24),
+          const SizedBox(height: AppSpacing.xxl),
           const SectionHeader(title: 'Categories'),
-          const SizedBox(height: 12),
+          const SizedBox(height: AppSpacing.md),
           Wrap(
-            spacing: 10,
-            runSpacing: 10,
+            spacing: AppSpacing.sm,
+            runSpacing: AppSpacing.sm,
             children: <Widget>[
               for (final FoodCategory category in categories)
-                Chip(
-                  avatar: Text(category.emoji),
-                  label: Text(category.name),
-                  backgroundColor: colors.surfaceContainerLow,
-                  side: BorderSide(color: colors.outlineVariant),
-                ),
+                Chip(avatar: Text(category.emoji), label: Text(category.name)),
             ],
           ),
-          const SizedBox(height: 28),
+          const SizedBox(height: AppSpacing.xxl),
           const SectionHeader(title: 'Featured recipes'),
-          const SizedBox(height: 12),
+          const SizedBox(height: AppSpacing.md),
           Card(
             child: Padding(
-              padding: const EdgeInsets.all(24),
+              padding: AppSpacing.panel,
               child: Column(
                 children: <Widget>[
                   Icon(
@@ -58,13 +74,13 @@ class HomeScreen extends StatelessWidget {
                     size: 40,
                     color: colors.primary,
                   ),
-                  const SizedBox(height: 12),
+                  const SizedBox(height: AppSpacing.md),
                   Text(
                     'Fresh recipe picks are on the way',
                     textAlign: TextAlign.center,
                     style: theme.textTheme.titleMedium,
                   ),
-                  const SizedBox(height: 4),
+                  const SizedBox(height: AppSpacing.xs),
                   Text(
                     'Hand-picked dishes from every category will appear here.',
                     textAlign: TextAlign.center,
